@@ -1,0 +1,48 @@
+# 简单的使用流式布局
+1. 正常recyclerview的使用
+2. layoutmanager 使用 RockyFlowLayoutManager
+# 使用recyclerview 的装饰 ItemDecoration
+1.使用recyclerview 的  addItemDecoration 方法
+2. ItemDecoration 使用 RockySuspensionDecoration
+3. RockySuspensionDecoration 两个构造方法
+    /**
+     * @param context
+     * @param dList
+     * @param color_title_bg   标题背景颜色
+     * @param color_title_font 字体颜色
+     * @param title_size       字体大小 单位 sp
+     * @param title_height     组名高度 单位 dp
+     * @param paddingLeft      据左边的距离  单位dp
+     */
+    1)public RockySuspensionDecoration(Context context, List<D> dList, int color_title_bg,
+                                     int color_title_font,
+                                     int title_size, int title_height, int paddingLeft)
+    /**
+     * 默认字体大小和颜色
+     *
+     * @param context
+     * @param dList
+     */
+    2)public RockySuspensionDecoration(Context context, List<D> dList)
+
+4.注意实体类
+   1）具体的实体类需要继承 BaseData
+   2）BaseData 需要提供一个具体的item实体类
+     eg：
+    item实体 得Des
+     public class Des {
+          boolean isSelect;
+           String des;
+
+          public Des(String des) {
+          this.des = des;
+             }
+         }
+     具体的 实体D-->TeamData
+     public class TeamData extends BaseData<Des> {
+           public TeamData(String title, List<Des> items) {
+                 super(title, items);
+               }
+       }
+ 
+
